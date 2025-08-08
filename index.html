@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galerie Lemaillot</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalogue Lemaillot</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -19,8 +19,8 @@
     }
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
       padding: 20px;
     }
     .gallery-item {
@@ -31,40 +31,101 @@
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       cursor: pointer;
       transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      height: 420px; /* fixe la hauteur pour uniformité */
     }
     .gallery-item:hover {
       transform: scale(1.02);
     }
-    .gallery-item img {
+    /* Slideshow container */
+    .slideshow-container {
+      position: relative;
+      flex: 1 1 auto; /* prend tout l'espace vertical possible */
+      max-width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    /* Slides */
+    .mySlides, .mySlides2, .mySlides3 {
+      display: none;
       width: 100%;
-      height: auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mySlides img, .mySlides2 img, .mySlides3 img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+      margin: 0 auto;
       display: block;
+    }
+    /* Next & previous buttons */
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: auto;
+      padding: 8px 12px;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      background-color: rgba(0,0,0,0.5);
+      border-radius: 3px;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      line-height: 1;
+      z-index: 10;
+    }
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.8);
+    }
+    .prev {
+      left: 10px;
+    }
+    .next {
+      right: 10px;
     }
     .caption {
       padding: 10px;
       text-align: center;
       font-weight: bold;
       background: white;
+      flex-shrink: 0;
+      height: 50px; /* hauteur fixe pour uniformité */
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .overlay {
       position: absolute;
-      bottom: 0;
+      bottom: 40px;
       background: rgba(0,0,0,0.7);
       color: white;
       width: 100%;
       text-align: center;
-      padding: 10px;
+      padding: 6px 10px;
       opacity: 0;
       transition: opacity 0.3s;
+      font-size: 14px;
+      pointer-events: none;
     }
     .gallery-item:hover .overlay {
       opacity: 1;
+      pointer-events: auto;
     }
     /* Lightbox */
     .lightbox {
       display: none;
       position: fixed;
-      z-index: 999;
+      z-index: 9999;
       padding-top: 60px;
       left: 0;
       top: 0;
@@ -89,51 +150,137 @@
       color: white;
       font-size: 40px;
       text-decoration: none;
+      font-weight: bold;
+      z-index: 10000;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Galerie Lemaillot</h1>
+    <h1>Catalogue Lemaillot</h1>
     <p>Découvrez nos maillots</p>
   </header>
 
   <div class="gallery">
+
+    <!-- Maillot 1: FC Barcelona avec slides -->
     <div class="gallery-item">
-      <a href="#img1">
-        <img src="maillot1.jpg" alt="Maillot 1">
+      <div class="slideshow-container">
+        <a href="#img1-1" class="mySlides fade"><img src="maillot1-1.jpg" alt="FC Barcelona 1" /></a>
+        <a href="#img1-2" class="mySlides fade"><img src="maillot1-2.jpg" alt="FC Barcelona 2" /></a>
+        <a href="#img1-3" class="mySlides fade"><img src="maillot1-3.jpg" alt="FC Barcelona 3" /></a>
+
+        <a class="prev" onclick="plusSlides(-1, 0)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 0)">&#10095;</a>
+        
         <div class="overlay">Voir en grand</div>
-      </a>
-      <div class="caption">Maillot domicile AC Milan</div>
+      </div>
+      <div class="caption">Maillot domicile FC Barcelona</div>
     </div>
+
+    <!-- Maillot 2: PARIS SAINT GERMAIN avec slides -->
     <div class="gallery-item">
-      <a href="#img2">
-        <img src="maillot2.jpg" alt="Maillot 2">
+      <div class="slideshow-container">
+        <a href="#img2-1" class="mySlides2 fade"><img src="maillot2-1.jpg" alt="PARIS SAINT GERMAIN 1" /></a>
+        <a href="#img2-2" class="mySlides2 fade"><img src="maillot2-2.jpg" alt="PARIS SAINT GERMAIN 2" /></a>
+        <a href="#img2-3" class="mySlides2 fade"><img src="maillot2-3.jpg" alt="PARIS SAINT GERMAIN 3" /></a>
+
+        <a class="prev" onclick="plusSlides(-1, 1)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 1)">&#10095;</a>
+        
         <div class="overlay">Voir en grand</div>
-      </a>
-      <div class="caption">Maillot extérieur Japon</div>
+      </div>
+      <div class="caption">Maillot domicile PSG</div>
     </div>
+
+    <!-- Maillot 3: Real Madrid avec slides -->
     <div class="gallery-item">
-      <a href="#img3">
-        <img src="maillot3.jpg" alt="Maillot 3">
+      <div class="slideshow-container">
+        <a href="#img3-1" class="mySlides3 fade"><img src="maillot3-1.jpg" alt="Real Madrid 1" /></a>
+        <a href="#img3-2" class="mySlides3 fade"><img src="maillot3-2.jpg" alt="Real Madrid 2" /></a>
+        <a href="#img3-3" class="mySlides3 fade"><img src="maillot3-3.jpg" alt="Real Madrid 3" /></a>
+        <a href="#img3-4" class="mySlides3 fade"><img src="maillot3-4.jpg" alt="Real Madrid 4" /></a>
+
+        <a class="prev" onclick="plusSlides(-1, 2)">&#10094;</a>
+        <a class="next" onclick="plusSlides(1, 2)">&#10095;</a>
+        
         <div class="overlay">Voir en grand</div>
-      </a>
-      <div class="caption">Maillot domicile Bénin</div>
+      </div>
+      <div class="caption">Maillot domicile Real Madrid</div>
     </div>
+
   </div>
 
-  <!-- Lightbox images -->
-  <div id="img1" class="lightbox">
+  <!-- Lightbox images pour agrandir -->
+  <!-- FC Barcelona -->
+  <div id="img1-1" class="lightbox">
     <a href="#" class="close">&times;</a>
-    <img src="maillot1.jpg" alt="Maillot 1">
+    <img src="maillot1-1.jpg" alt="FC Barcelona 1" />
   </div>
-  <div id="img2" class="lightbox">
+  <div id="img1-2" class="lightbox">
     <a href="#" class="close">&times;</a>
-    <img src="maillot2.jpg" alt="Maillot 2">
+    <img src="maillot1-2.jpg" alt="FC Barcelona 2" />
   </div>
-  <div id="img3" class="lightbox">
+  <div id="img1-3" class="lightbox">
     <a href="#" class="close">&times;</a>
-    <img src="maillot3.jpg" alt="Maillot 3">
+    <img src="maillot1-3.jpg" alt="FC Barcelona 3" />
   </div>
+
+  <!-- PARIS SAINT GERMAIN -->
+  <div id="img2-1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot2-1.jpg" alt="PARIS SAINT GERMAIN 1" />
+  </div>
+  <div id="img2-2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot2-2.jpg" alt="PARIS SAINT GERMAIN 2" />
+  </div>
+  <div id="img2-3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot2-3.jpg" alt="PARIS SAINT GERMAIN 3" />
+  </div>
+
+  <!-- Real Madrid -->
+  <div id="img3-1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot3-1.jpg" alt="Real Madrid 1" />
+  </div>
+  <div id="img3-2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot3-2.jpg" alt="Real Madrid 2" />
+  </div>
+  <div id="img3-3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot3-3.jpg" alt="Real Madrid 3" />
+  </div>
+  <div id="img3-4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="maillot3-4.jpg" alt="Real Madrid 4" />
+  </div>
+
+  <script>
+    let slideIndex = [1,1,1];
+    let slideId = ["mySlides", "mySlides2", "mySlides3"];
+
+    function plusSlides(n, no) {
+      showSlides(slideIndex[no] += n, no);
+    }
+
+    function showSlides(n, no) {
+      let i;
+      let x = document.getElementsByClassName(slideId[no]);
+      if (n > x.length) {slideIndex[no] = 1}
+      if (n < 1) {slideIndex[no] = x.length}
+      for (i = 0; i < x.length; i++) {
+        x[i].style.display = "none";
+      }
+      x[slideIndex[no]-1].style.display = "flex"; // display flex pour centrer l'image
+    }
+
+    // Initialiser tous les slides
+    showSlides(1, 0);
+    showSlides(1, 1);
+    showSlides(1, 2);
+  </script>
 </body>
 </html>
